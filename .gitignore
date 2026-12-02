@@ -1,0 +1,118 @@
+
+# ==============================
+# Operating System Files
+# ==============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# IDEs and Editors
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ==============================
+# Environment Variables / Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ==============================
+# Logs
+# ==============================
+*.log
+logs/
+
+# ==============================
+# Dependencies
+# ==============================
+node_modules/
+vendor/
+
+# ==============================
+# Build Outputs
+# ==============================
+build/
+dist/
+out/
+target/
+coverage/
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# ==============================
+# Java
+# ==============================
+*.class
+*.jar
+*.war
+.gradle/
+.mvn/wrapper/maven-wrapper.jar
+
+# ==============================
+# C / C++
+# ==============================
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.dylib
+*.exe
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+
+# ==============================
+# JavaScript / TypeScript
+# ==============================
+.next/
+.nuxt/
+.parcel-cache/
+.turbo/
+
+# ==============================
+# Go
+# ==============================
+*.test
+*.out
+
+# ==============================
+# Rust
+# ==============================
+/target/
+
+# ==============================
+# Temporary Files
+# ==============================
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# ==============================
+# Database Files
+# ==============================
+*.sqlite
+*.sqlite3
+*.db
