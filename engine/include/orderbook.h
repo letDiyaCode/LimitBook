@@ -28,6 +28,8 @@ public:
 
     bool cancel_order(uint64_t order_id);
 
+    bool remove_filled_order(uint64_t order_id);
+
     Order* find_order(uint64_t order_id);
 
     Order* get_best_buy_order();

@@ -104,6 +104,51 @@ bool OrderBook::cancel_order(uint64_t order_id) {
 }
 
 
+bool OrderBook::remove_filled_order(uint64_t order_id) {
+    auto lookup_it = order_lookup.find(order_id);
+
+    if (lookup_it == order_lookup.end()) {
+        return false;
+    }
+
+    OrderLocation location = lookup_it->second;
+
+    if (location.order_iterator->get_status() != OrderStatus::FILLED) {
+        return false;
+    }
+
+    if (location.side == OrderSide::BUY) {
+        auto price_it = buy_orders.find(location.price);
+
+        if (price_it == buy_orders.end()) {
+            return false;
+        }
+
+        price_it->second.erase(location.order_iterator);
+
+        if (price_it->second.empty()) {
+            buy_orders.erase(price_it);
+        }
+    } else {
+        auto price_it = sell_orders.find(location.price);
+
+        if (price_it == sell_orders.end()) {
+            return false;
+        }
+
+        price_it->second.erase(location.order_iterator);
+
+        if (price_it->second.empty()) {
+            sell_orders.erase(price_it);
+        }
+    }
+
+    order_lookup.erase(lookup_it);
+    return true;
+}
+
+
+
 Order* OrderBook::find_order(uint64_t order_id) {
 
     auto lookup_it = order_lookup.find(order_id);

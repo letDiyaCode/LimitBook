@@ -120,3 +120,22 @@ TEST(OrderBookTest, RejectDuplicateOrderId) {
 
     EXPECT_THROW(book.add_order(order2), std::invalid_argument);
 }
+
+
+TEST(OrderBookTest, RemoveFilledOrder) {
+    OrderBook book;
+
+    Order order(1, "AAPL", OrderSide::BUY, 100, 10, 1);
+
+    book.add_order(order);
+
+    Order* stored_order = book.find_order(1);
+    ASSERT_NE(stored_order, nullptr);
+
+    stored_order->fill(10);
+
+    EXPECT_TRUE(book.remove_filled_order(1));
+    EXPECT_TRUE(book.empty());
+    EXPECT_EQ(book.size(), 0);
+    EXPECT_EQ(book.find_order(1), nullptr);
+}
