@@ -116,3 +116,8 @@ compile_commands.json
 *.sqlite
 *.sqlite3
 *.db
+
+# ==============================
+# My Files
+# ==============================
+notes.txt
